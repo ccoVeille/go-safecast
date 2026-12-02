@@ -37,10 +37,10 @@ func checkIntegerToFloatPrecisionLoss[NumOut, NumIn Number](orig NumIn, converte
 		reflect.Int32, reflect.Int64:
 		v := in.Int()
 		if v < 0 {
-			v = -v
+			n = uint64(-v)
+		} else {
+			n = uint64(v)
 		}
-
-		n = uint64(v)
 	case reflect.Uint, reflect.Uint8, reflect.Uint16,
 		reflect.Uint32, reflect.Uint64, reflect.Uintptr:
 		n = in.Uint()

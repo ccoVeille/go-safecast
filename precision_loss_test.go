@@ -2,6 +2,7 @@ package safecast
 
 import (
 	"errors"
+	"math"
 	"testing"
 )
 
@@ -43,6 +44,17 @@ func Test_checkIntegerToFloatPrecisionLoss(t *testing.T) {
 			name:      "large negative integer without precision loss",
 			original:  -33_554_432,
 			converted: -33_554_432,
+		},
+		{
+			name:      "minimum int64 is exactly representable",
+			original:  math.MinInt64,
+			converted: -9_223_372_036_854_775_808,
+		},
+		{
+			name:      "minimum int64 magnitude with precision loss",
+			original:  math.MinInt64 + 1,
+			converted: -9_223_372_036_854_775_808,
+			wantErr:   ErrPrecisionLoss,
 		},
 	}
 	for _, tt := range tests {
