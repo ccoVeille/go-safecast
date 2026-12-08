@@ -84,7 +84,7 @@ func Convert[NumOut Number, NumIn Number](orig NumIn, opts ...ConvertOption) (Nu
 
 	if isFloat32[NumOut]() {
 		// check boundary
-		if math.Abs(float64(orig)) < math.MaxFloat32 {
+		if math.Abs(float64(orig)) <= math.MaxFloat32 {
 			// the value is within float32 range, there is no overflow, but it might have precision loss
 			return checkIntegerToFloatPrecisionLoss(orig, converted)
 		}
