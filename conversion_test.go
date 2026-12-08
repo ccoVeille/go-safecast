@@ -538,6 +538,18 @@ func TestConvert(t *testing.T) {
 
 		t.Run("with decimal loss", func(t *testing.T) {
 			for name, tt := range map[string]TestRunner{
+				"negative float32 to int": MapTest[float32, int]{
+					Input:          -0.5,
+					Options:        []safecast.ConvertOption{safecast.WithDecimalLossReport()},
+					ExpectedOutput: 0,
+					ExpectedError:  safecast.ErrDecimalLoss,
+				},
+				"negative float64 to uint": MapTest[float64, uint]{
+					Input:          -0.5,
+					Options:        []safecast.ConvertOption{safecast.WithDecimalLossReport()},
+					ExpectedOutput: 0,
+					ExpectedError:  safecast.ErrDecimalLoss,
+				},
 				"float32": MapTest[float32, int]{
 					Input:          3.14,
 					Options:        []safecast.ConvertOption{safecast.WithDecimalLossReport()},

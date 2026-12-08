@@ -97,12 +97,7 @@ func Convert[NumOut Number, NumIn Number](orig NumIn, opts ...ConvertOption) (Nu
 		base = NumIn(math.Trunc(float64(orig)))
 	}
 
-	if !sameSign(orig, converted) {
-		if isFloat[NumIn]() && base == 0 {
-			// small fractional values like -0.1 that truncate to 0
-			// are considered to be within range, even if the original value is negative
-			return converted, nil
-		}
+	if !sameSign(base, converted) {
 		return converted, getRangeError[NumOut](orig)
 	}
 
