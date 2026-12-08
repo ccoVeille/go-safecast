@@ -193,6 +193,22 @@ func TestConvert(t *testing.T) {
 		"float32 to uint64":  MapTest[float32, uint64]{Input: 42, ExpectedOutput: 42},
 		"float32 to float32": MapTest[float32, float32]{Input: 42, ExpectedOutput: 42},
 		"float32 to float64": MapTest[float32, float64]{Input: 42, ExpectedOutput: 42},
+		"float32 minimum to float32": MapTest[float32, float32]{
+			Input:          -math.MaxFloat32,
+			ExpectedOutput: -math.MaxFloat32,
+		},
+		"float32 maximum to float32": MapTest[float32, float32]{
+			Input:          math.MaxFloat32,
+			ExpectedOutput: math.MaxFloat32,
+		},
+		"float64 to float32 minimum": MapTest[float64, float32]{
+			Input:          -math.MaxFloat32,
+			ExpectedOutput: -math.MaxFloat32,
+		},
+		"float64 to float32 maximum": MapTest[float64, float32]{
+			Input:          math.MaxFloat32,
+			ExpectedOutput: math.MaxFloat32,
+		},
 		"float64 to int":     MapTest[float64, int]{Input: 42, ExpectedOutput: 42},
 		"float64 to int8":    MapTest[float64, int8]{Input: 42, ExpectedOutput: 42},
 		"float64 to int16":   MapTest[float64, int16]{Input: 42, ExpectedOutput: 42},
