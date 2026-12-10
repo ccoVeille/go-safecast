@@ -481,6 +481,22 @@ func TestConvert(t *testing.T) {
 					Input:          -0.99,
 					ExpectedOutput: 0,
 				},
+				"truncate -0.1 to int": MapTest[float64, int]{
+					Input: -0.1,
+				},
+				"truncate -0.9 to int": MapTest[float64, int]{
+					Input: -0.9,
+				},
+				"truncate -0.1 to uint": MapTest[float64, uint]{
+					Input: -0.1,
+				},
+				"truncate -0.9 to uint": MapTest[float64, uint]{
+					Input: -0.9,
+				},
+				"reject -1 for uint": MapTest[float64, uint]{
+					Input:         -1,
+					ExpectedError: safecast.ErrExceedMinimumValue,
+				},
 				"truncate_negative_decimal_less_than_one_float32": MapTest[float32, int]{
 					Input:          -0.99,
 					ExpectedOutput: 0,

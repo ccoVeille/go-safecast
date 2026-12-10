@@ -97,6 +97,8 @@ func Convert[NumOut Number, NumIn Number](orig NumIn, opts ...ConvertOption) (Nu
 		base = NumIn(math.Trunc(float64(orig)))
 	}
 
+	// A negative fraction can truncate to zero and still be in range.
+	// Check the truncated sign so decimal-loss reporting can handle it below.
 	if !sameSign(base, converted) {
 		return converted, getRangeError[NumOut](orig)
 	}
