@@ -481,6 +481,22 @@ func TestConvert(t *testing.T) {
 					Input:          -0.99,
 					ExpectedOutput: 0,
 				},
+				"truncate -0.1 to int": MapTest[float64, int]{
+					Input: -0.1,
+				},
+				"truncate -0.9 to int": MapTest[float64, int]{
+					Input: -0.9,
+				},
+				"truncate -0.1 to uint": MapTest[float64, uint]{
+					Input: -0.1,
+				},
+				"truncate -0.9 to uint": MapTest[float64, uint]{
+					Input: -0.9,
+				},
+				"reject -1 for uint": MapTest[float64, uint]{
+					Input:         -1,
+					ExpectedError: safecast.ErrExceedMinimumValue,
+				},
 				"truncate_negative_decimal_less_than_one_float32": MapTest[float32, int]{
 					Input:          -0.99,
 					ExpectedOutput: 0,
@@ -538,6 +554,18 @@ func TestConvert(t *testing.T) {
 
 		t.Run("with decimal loss", func(t *testing.T) {
 			for name, tt := range map[string]TestRunner{
+				"negative float32 to int": MapTest[float32, int]{
+					Input:          -0.5,
+					Options:        []safecast.ConvertOption{safecast.WithDecimalLossReport()},
+					ExpectedOutput: 0,
+					ExpectedError:  safecast.ErrDecimalLoss,
+				},
+				"negative float64 to uint": MapTest[float64, uint]{
+					Input:          -0.5,
+					Options:        []safecast.ConvertOption{safecast.WithDecimalLossReport()},
+					ExpectedOutput: 0,
+					ExpectedError:  safecast.ErrDecimalLoss,
+				},
 				"float32": MapTest[float32, int]{
 					Input:          3.14,
 					Options:        []safecast.ConvertOption{safecast.WithDecimalLossReport()},
